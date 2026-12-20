@@ -15,10 +15,15 @@ function href(sp: SP, patch: Partial<SP>) {
   return "/shop" + (s ? "?" + s : "");
 }
 
-export default function Shop({ searchParams }: { searchParams: SP }) {
-  const sp: SP = { cat: searchParams.cat, q: searchParams.q?.slice(0, 80), sort: searchParams.sort, sale: searchParams.sale };
-  const cats = categories();
-  const items = searchProducts(sp).map(toCard);
+export default async function Shop({ searchParams }: { searchParams: SP }) {
+  const sp: SP = {
+    cat: searchParams.cat,
+    q: searchParams.q?.slice(0, 80),
+    sort: searchParams.sort,
+    sale: searchParams.sale,
+  };
+  const cats = await categories();
+  const items = (await searchProducts(sp)).map(toCard);
   const cat = cats.find((c) => c.slug === sp.cat);
   const title = sp.q ? `نتیجه‌ی جستجو: «${sp.q}»` : sp.sale ? "تخفیف‌ها" : cat ? cat.name : "همه‌ی محصولات";
 
@@ -30,7 +35,9 @@ export default function Shop({ searchParams }: { searchParams: SP }) {
         <input className="input" name="q" defaultValue={sp.q} placeholder="🔍 جستجو در فروشگاه…" />
       </form>
       <div className="filters">
-        <Link href={href(sp, { cat: undefined })} className={!sp.cat ? "on" : ""}>همه</Link>
+        <Link href={href(sp, { cat: undefined })} className={!sp.cat ? "on" : ""}>
+          همه
+        </Link>
         {cats.map((c) => (
           <Link key={c.id} href={href(sp, { cat: c.slug })} className={sp.cat === c.slug ? "on" : ""}>
             {c.icon} {c.name}
@@ -48,18 +55,26 @@ export default function Shop({ searchParams }: { searchParams: SP }) {
             {t}
           </Link>
         ))}
-        <Link href={href(sp, { sale: sp.sale ? undefined : "1" })} className={sp.sale ? "on" : ""}>٪ فقط تخفیف‌دارها</Link>
+        <Link href={href(sp, { sale: sp.sale ? undefined : "1" })} className={sp.sale ? "on" : ""}>
+          ٪ فقط تخفیف‌دارها
+        </Link>
       </div>
-      <p className="muted" style={{ marginBottom: 12, fontSize: ".85rem" }}>{faNum(items.length)} محصول</p>
+      <p className="muted" style={{ marginBottom: 12, fontSize: ".85rem" }}>
+        {faNum(items.length)} محصول
+      </p>
       {items.length ? (
         <div className="pgrid">
-          {items.map((p) => <ProductCard key={p.id} p={p} />)}
+          {items.map((p) => (
+            <ProductCard key={p.id} p={p} />
+          ))}
         </div>
       ) : (
         <div className="empty">
           <div className="i">🫘</div>
           <p>محصولی پیدا نشد.</p>
-          <Link href="/shop" className="btn" style={{ marginTop: 12 }}>دیدن همه‌ی محصولات</Link>
+          <Link href="/shop" className="btn" style={{ marginTop: 12 }}>
+            دیدن همه‌ی محصولات
+          </Link>
         </div>
       )}
     </div>

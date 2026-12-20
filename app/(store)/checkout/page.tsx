@@ -5,16 +5,27 @@ import CheckoutForm from "./CheckoutForm";
 
 export const metadata = { title: "تکمیل خرید" };
 
-export default function CheckoutPage() {
-  const me = currentCustomer();
-  const gws = methods(getSettings());
+export default async function CheckoutPage() {
+  const me = await currentCustomer();
+  const gws = methods(await getSettings());
   return (
     <div className="container">
       <h1 className="page-title">تکمیل خرید</h1>
       <CheckoutForm
         gateways={gws}
-        points={pointsEnabled()}
-        me={me ? { name: me.name, phone: me.phone, address: me.address, city: me.city, postal_code: me.postal_code, points: me.points } : null}
+        points={pointsEnabled(await getSettings())}
+        me={
+          me
+            ? {
+                name: me.name,
+                phone: me.phone,
+                address: me.address,
+                city: me.city,
+                postal_code: me.postal_code,
+                points: me.points,
+              }
+            : null
+        }
       />
     </div>
   );

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
 /** صفحه‌ی اول پنل = سفارش‌ها */
-export default function AdminHome() {
+export default async function AdminHome() {
   redirect("/admin/orders");
 }

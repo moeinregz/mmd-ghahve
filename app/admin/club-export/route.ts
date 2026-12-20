@@ -5,10 +5,13 @@ export const dynamic = "force-dynamic";
 
 /** خروجی CSV شماره‌های باشگاه (با BOM تا اکسل فارسی رو درست نشون بده) */
 export async function GET() {
-  if (!currentAdminId()) return new Response("Unauthorized", { status: 401 });
-  const rows = db().prepare("SELECT phone, name, source, created_at FROM club_members ORDER BY id").all() as { phone: string; name: string; source: string; created_at: string }[];
+  if (!(await currentAdminId())) return new Response("Unauthorized", { status: 401 });
+  const rows = await (await db()).collection("club_members").find().sort({ id: 1 }).toArray();
   const esc = (v: string) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = ["phone,name,source,joined_at", ...rows.map((r) => [r.phone, r.name, r.source, r.created_at].map(esc).join(","))];
+  const lines = [
+    "phone,name,source,joined_at",
+    ...rows.map((r) => [r.phone, r.name, r.source, r.created_at].map(esc).join(",")),
+  ];
   return new Response("﻿" + lines.join("\r\n"), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",

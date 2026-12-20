@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   experimental: {
     cpus: 2,
-    serverComponentsExternalPackages: ["sharp"],
+    serverComponentsExternalPackages: ["sharp","mongodb"],
     serverActions: { bodySizeLimit: "6mb" },
   },
 };

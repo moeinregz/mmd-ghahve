@@ -4,7 +4,7 @@ import { currentCustomer } from "@/lib/auth";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
-  const me = currentCustomer();
-  const q = quote((body.items || []) as CartLine[], { usePoints: !!body.usePoints, customer: me });
+  const me = await currentCustomer();
+  const q = await quote((body.items || []) as CartLine[], { usePoints: !!body.usePoints, customer: me });
   return NextResponse.json({ ...q, loggedIn: !!me, points: me?.points ?? 0 });
 }

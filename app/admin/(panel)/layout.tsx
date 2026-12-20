@@ -6,12 +6,15 @@ import AdminNav from "./AdminNav";
 
 export const metadata = { title: { default: "پنل مدیریت", template: "%s | پنل ممد قهوه" }, robots: { index: false } };
 
-export default function PanelLayout({ children }: { children: React.ReactNode }) {
-  if (!currentAdminId()) redirect("/admin/login");
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  if (!(await currentAdminId())) redirect("/admin/login");
   return (
     <div className="admin">
       <aside>
-        <Link href="/admin" className="logo"><img src="/mamad.webp" width="44" height="44" alt="" style={{borderRadius:"50%"}} />پنل ممد قهوه</Link>
+        <Link href="/admin" className="logo">
+          <img src="/mamad.webp" width="44" height="44" alt="" style={{ borderRadius: "50%" }} />
+          پنل ممد قهوه
+        </Link>
         <AdminNav />
         <form action={adminLogoutAction} style={{ marginTop: 18 }} className="hide-sm">
           <button className="btn light sm block">خروج</button>
