@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+data/*.db
+data/*.db-*
+data/uploads/*
+!data/uploads/.gitkeep
+*.log
+
+*.tsbuildinfo
+*.sqlite*
