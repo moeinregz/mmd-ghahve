@@ -1,12 +1,16 @@
 # ممد قهوه روی Vercel
 
-[شروع دیپلوی نسخه ورسل](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmoeinregz%2Fmmd-ghahve%2Ftree%2Fvercel&env=MONGODB_URI,ADMIN_PASSWORD,SESSION_SECRET)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmoeinregz%2Fmmd-ghahve%2Ftree%2Fvercel&project-name=mmd-ghahve-atlas&repository-name=mmd-ghahve-atlas&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22mongodbatlas%22%2C%22productSlug%22%3A%22atlas%22%2C%22protocol%22%3A%22storage%22%7D%5D&env=ADMIN_PASSWORD,SESSION_SECRET&envDescription=ADMIN_PASSWORD%2012%2B%20characters%20and%20SESSION_SECRET%2032%2B%20random%20characters)
+
+## نصب هم‌زمان فروشگاه و MongoDB Atlas
+
+با دکمه بالا یک پروژه و مخزن جدید از شاخه vercel ساخته می‌شود. در مرحله اتصال MongoDB Atlas، کلاستر و طرح Free را انتخاب و ایجاد آن را تأیید کنید. برای تنظیمات برنامه فقط ADMIN_PASSWORD و SESSION_SECRET را با دو مقدار متفاوت وارد کنید. پس از استقرار، مسیر /api/health باید {"ok":true} برگرداند. سپس با نام کاربری admin به /admin وارد شوید و محصولات نمونه و تلفن فروشگاه را بررسی کنید.
 
 برای پروژه موجود، شاخه تولید را روی vercel بگذارید و دوباره از همین شاخه دیپلوی کنید. نسخه SQLite روی شاخه liara باقی مانده است. داده‌های این دو نسخه مستقل‌اند. این برنامه هیچ اطلاعاتی از دیسک لیارا وارد نمی‌کند.
 
 ## متغیرهای محیطی
 
-- MONGODB_URI را از Atlas برای کاربر دیتابیس با دسترسی خواندن و نوشتن به دیتابیس فروشگاه بگیرید. دسترسی شبکه پروژه را در Atlas تنظیم کنید. از دیتابیس خالی اختصاصی استفاده کنید. نام پیش‌فرض mmd_ghahve است و با MONGODB_DB عوض می‌شود.
+- اتصال رسمی Atlas در ورسل مقدار MONGODB_URI را خودکار اضافه می‌کند. در نصب دستی یا پروژه قبلی، Atlas را از Storage به پروژه وصل کنید. نام پیش‌فرض دیتابیس mmd_ghahve است و با MONGODB_DB عوض می‌شود.
 - ADMIN_PASSWORD رمز اولیه حداقل ۱۲ کاراکتری است. نام کاربری پیش‌فرض admin است. پس از ساخت مدیر، رمز از پنل عوض می‌شود.
 - SESSION_SECRET یک رشته تصادفی مستقل با حداقل ۳۲ کاراکتر است. برای تولید آن می‌توانید از دستور `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` استفاده کنید.
 - SITE_URL آدرس نهایی سایت با https است. در صورت خالی بودن از VERCEL_PROJECT_PRODUCTION_URL استفاده می‌شود.
