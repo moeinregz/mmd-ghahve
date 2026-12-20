@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f1cd7d" stop-opacity=".45"/><stop offset="1" stop-color="#f1cd7d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe7ad"/><stop offset=".45" stop-color="#e0b25c"/><stop offset="1" stop-color="#9c6c24"/></linearGradient>
+    <linearGradient id="phone" x1="0" x2="1"><stop offset="0" stop-color="#2a1a11"/><stop offset="1" stop-color="#140b06"/></linearGradient>
+  </defs>
+  <circle cx="210" cy="200" r="190" fill="url(#glow)"/>
+  <ellipse cx="210" cy="356" rx="165" ry="16" fill="#140b06"/>
+  <!-- phone -->
+  <rect x="120" y="40" width="170" height="310" rx="26" fill="url(#phone)" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="134" y="62" width="142" height="262" rx="14" fill="#fbf1dc"/>
+  <rect x="185" y="48" width="40" height="6" rx="3" fill="#a8772b"/>
+  <!-- 4 installments pie -->
+  <g transform="translate(205 140)">
+    <circle r="50" fill="#e8d3b6"/>
+    <path d="M0 0 L0 -50 A50 50 0 0 1 50 0 Z" fill="#d6a650"/>
+    <path d="M0 0 L50 0 A50 50 0 0 1 0 50 Z" fill="#c08a3e"/>
+    <path d="M0 0 L0 50 A50 50 0 0 1 -50 0 Z" fill="#a8772b" opacity=".55"/>
+    <path d="M0 0 L-50 0 A50 50 0 0 1 0 -50 Z" fill="#a8772b" opacity=".3"/>
+    <circle r="26" fill="#fbf1dc"/>
+    <text y="9" text-anchor="middle" font-family="Lalezar, Vazirmatn, Tahoma, sans-serif" font-size="28" fill="#3b2416">۴</text>
+  </g>
+  <text x="205" y="222" text-anchor="middle" font-family="Lalezar, Vazirmatn, Tahoma, sans-serif" font-size="24" fill="#3b2416">قسط</text>
+  <!-- installment rows -->
+  <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="#3b2416">
+    <rect x="150" y="238" width="110" height="16" rx="8" fill="#d6a650"/>
+    <rect x="150" y="262" width="110" height="16" rx="8" fill="#e8d3b6"/>
+    <rect x="150" y="286" width="110" height="16" rx="8" fill="#e8d3b6"/>
+    <circle cx="160" cy="246" r="4" fill="#fbf1dc"/>
+  </g>
+  <!-- shield (secure) -->
+  <g transform="translate(300 230)">
+    <path d="M0 -58 L48 -40 V0 C48 34 22 54 0 64 C-22 54 -48 34 -48 0 V-40 Z" fill="url(#gold)" stroke="#fff3cf" stroke-width="3"/>
+    <path d="M-20 2 L-5 18 L24 -14" fill="none" stroke="#2a1709" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- bank card -->
+  <g transform="rotate(-14 90 260)">
+    <rect x="30" y="220" width="120" height="76" rx="10" fill="#3b2416" stroke="url(#gold)" stroke-width="3"/>
+    <rect x="44" y="240" width="22" height="16" rx="3" fill="url(#gold)"/>
+    <rect x="44" y="272" width="80" height="6" rx="3" fill="#a8772b"/>
+  </g>
+  <g fill="#ffe7ad"><circle cx="70" cy="90" r="3"/><circle cx="360" cy="90" r="3"/><circle cx="380" cy="320" r="2.5"/></g>
+</svg>
