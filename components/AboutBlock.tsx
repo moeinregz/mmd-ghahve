@@ -16,9 +16,17 @@ export default function AboutBlock({ phone, instagram = "" }: { phone: string; i
   return (
     <section className="section about">
       <div className="about-art" aria-hidden="true">
-        <span className="a1">🫘</span>
-        <span className="a2">☕</span>
-        <span className="a3">🔥</span>
+        <span className="a1" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", top: "7%", right: "10%" }}>🫘</span>
+        <img
+          className="a2"
+          src="/mamad.webp"
+          alt=""
+          width={1024}
+          height={1024}
+          loading="lazy"
+          style={{ position: "absolute", width: "72%", height: "72%", borderRadius: "50%", boxShadow: "0 6px 18px #140b064d" }}
+        />
+        <span className="a3" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", bottom: "8%", left: "9%" }}>🔥</span>
       </div>
       <div>
         <span className="pill">درباره‌ی ما</span>
